@@ -1,8 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Checkout Flow (Crypto to Cash)
 
-## Getting Started
+This project implements a multi-step checkout flow using **Next.js (App Router)**, **React Context** for shared state management, **lucide-react** for the icon library, **react-hook-form** for the form, and **zod** for the form validation. The main implemented flow is **Crypto → Cash**, with placeholders for additional checkout types.
 
-First, run the development server:
+---
+
+## Setup Instructions
+
+### Install dependencies
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+### Next, run the development server:
 
 ```bash
 npm run dev
@@ -18,19 +31,44 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Architecture Overview
 
-## Learn More
+- React Context (`FormProvider`) is used to manage form data and step navigation.
+- The provider is scoped to the checkout flow to avoid unnecessary global state.
+- `currentStep` controls which screen is rendered in the Crypto → Cash flow.
+- Navigation tabs are conditionally hidden once the user progresses past the first step.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Crypto → Cash Flow Steps
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Step | Screen |
+|------|--------|
+| 0 | FirstScreen |
+| 1 | RecipientDetailsOne |
+| 2 | RecipientDetailsTwo |
+| 3 | SendETH |
+| 4 | SuccessScreen |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Assumptions & Trade-offs
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Assumptions
+- Users should not switch checkout types after starting the Crypto → Cash flow.
+- Checkout state resets on page refresh.
+- Since  it's a multistep form, it made a lot of sense to have the various screens of the form share a single form. To do this, i resolved to using react context to share the form details across the various screens. For this shared state, the choice was React Context due to its simplicity and clarity. 
+
+### Trade-offs
+- React Context was cused in such a way that it's local to the checkout component. 
+- State persistence and step guards are not implemented but can be added later.
+- No APIs was implemented in fetching the currency details or any of the other dynamic data.
+- As the other tabs - cash to fiat loan and crypto to cash - are added, the form could get more complex and require even more shared states, contexts, and, thus, more abstractions.
+
+---
+
+## Notes
+
+- Components consuming checkout state must be rendered inside `FormProvider`.
+
+
