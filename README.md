@@ -72,3 +72,8 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 - Components consuming checkout state must be rendered inside `FormProvider`.
 
 
+## Live Demo
+
+The application is available live at:
+
+👉 https://novacrust-checkout-widget.netlify.app/
